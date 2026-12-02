@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMAN 1 WONGSOREJO - Portal Utama, Informatika & CBT Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        smanjo: {
+                            blue: '#004B93',
+                            navy: '#0B1E36',
+                            gold: '#FFC72C',
+                            accent: '#2563EB',
+                            lightBg: '#F8FAFC',
+                            darkBg: '#0F172A',
+                            darkCard: '#1E293B'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #FFC72C 0%, #F59E0B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(11, 30, 54, 0.94) 0%, rgba(0, 75, 147, 0.90) 100%), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-smanjo-lightBg text-slate-800 dark:bg-smanjo-darkBg dark:text-slate-100 font-sans transition-colors duration-300 min-h-screen flex flex-col justify-between">
+
+    <!-- NAVBAR HEADER -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-smanjo-navy/90 border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- LOGO & BRAND -->
+                <a href="#" onclick="switchTab('dashboard')" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 bg-smanjo-blue dark:bg-smanjo-navy rounded-xl p-2 shadow-md group-hover:scale-105 transition-transform flex items-center justify-center border-2 border-smanjo-gold">
+                        <svg viewBox="0 0 100 100" class="w-full h-full text-smanjo-gold fill-current">
+                            <path d="M50 5 L85 20 L85 55 C85 75 50 95 50 95 C50 95 15 75 15 55 L15 20 Z" fill="#004B93" stroke="#FFC72C" stroke-width="6"/>
+                            <circle cx="50" cy="45" r="18" fill="#FFC72C"/>
+                            <path d="M50 20 L55 35 L70 35 L58 44 L62 59 L50 50 L38 59 L42 44 L30 35 L45 35 Z" fill="#FFFFFF"/>
+                            <path d="M30 70 Q50 78 70 70" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xl font-display font-extrabold tracking-tight text-smanjo-blue dark:text-white block leading-none">
+                            SMAN 1 WONGSOREJO
+                        </span>
+                        <span class="text-xs font-semibold tracking-widest text-smanjo-gold uppercase">PORTAL INTEGRASI AKADEMIK</span>
+                    </div>
+                </a>
+
+                <!-- DESKTOP NAVIGATION -->
+                <nav class="hidden lg:flex items-center space-x-1 font-medium text-xs">
+                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-smanjo-blue dark:text-smanjo-gold font-bold transition">
+                        <i class="fa-solid fa-house me-1"></i> Dashboard
+                    </button>
+                    <button onclick="switchTab('informatika')" id="nav-informatika" class="nav-btn px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:text-smanjo-blue dark:hover:text-smanjo-gold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-code me-1"></i> Informatika
+                    </button>
+                    <button onclick="switchTab('tugas')" id="nav-tugas" class="nav-btn px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:text-smanjo-blue dark:hover:text-smanjo-gold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-list-check me-1"></i> Tugas & Kelas
+                    </button>
+                    <button onclick="switchTab('rekap')" id="nav-rekap" class="nav-btn px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:text-smanjo-blue dark:hover:text-smanjo-gold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-table-list me-1"></i> Rekap Nilai
+                    </button>
+                </nav>
+
+                <!-- USER LOGIN & CONTROLS -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- STATUS FIREBASE BADGE -->
+                    <button onclick="openModal('modal-firebase-info')" id="db-status-badge" class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300 transition" title="Status Koneksi Database">
+                        <span id="db-status-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+                        <span id="db-status-text">Mode Lokal</span>
+                    </button>
+
+                    <div id="user-info-bar" class="hidden sm:flex items-center gap-2 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+                        <i id="user-role-icon" class="fa-solid fa-user-graduate text-smanjo-blue dark:text-smanjo-gold"></i>
+                        <span id="user-display-name" class="font-bold">Siswa SMANJO</span>
+                        <button onclick="handleLogout()" class="text-red-500 hover:text-red-700 ms-1" title="Logout">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </button>
+                    </div>
+
+                    <button id="login-modal-btn" onclick="openModal('modal-login')" class="bg-smanjo-blue hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-right-to-bracket"></i> Login Portal
+                    </button>
+
+                    <!-- DARK MODE TOGGLE -->
+                    <button id="theme-toggle" type="button" aria-label="Toggle Dark Mode" class="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all">
+                        <i id="theme-toggle-dark-icon" class="fas fa-moon text-base hidden"></i>
+                        <i id="theme-toggle-light-icon" class="fas fa-sun text-base text-smanjo-gold hidden"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" type="button" class="lg:hidden p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MOBILE MENU DROPDOWN -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-smanjo-navy px-4 pt-3 pb-6 space-y-2 text-xs font-medium">
+            <button onclick="switchTab('dashboard'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+                <i class="fa-solid fa-house me-2"></i> Dashboard
+            </button>
+            <button onclick="switchTab('informatika'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+                <i class="fa-solid fa-code me-2"></i> Modul & CBT Informatika
+            </button>
+            <button onclick="switchTab('tugas'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+                <i class="fa-solid fa-list-check me-2"></i> Tugas & Pengumpulan
+            </button>
+            <button onclick="switchTab('rekap'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+                <i class="fa-solid fa-table-list me-2"></i> Rekap Nilai
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- 1. DASHBOARD TAB -->
+        <section id="tab-dashboard" class="tab-content block">
+            <div class="hero-bg py-12 text-white relative">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-8">
+                        <div>
+                            <div class="inline-flex items-center gap-2 bg-smanjo-gold/20 backdrop-blur-md border border-smanjo-gold/40 text-smanjo-gold px-3 py-1 rounded-full text-xs font-semibold mb-3">
+                                <span class="w-2 h-2 rounded-full bg-smanjo-gold animate-ping"></span>
+                                Tahun Ajaran 2026/2027 • Kurikulum Merdeka • Firebase Cloud Sync
+                            </div>
+                            <h1 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight">
+                                Sistem Integrasi Pembelajaran <span class="gradient-text">SMANJO</span>
+                            </h1>
+                            <p class="text-sm text-slate-300 mt-1 max-w-xl">
+                                Akses Modul Informatika, Bank Soal CBT, Pengumpulan Tugas Interaktif, & Rekap Nilai Terintegrasi Cloud Firestore SMAN 1 Wongsorejo.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button onclick="switchTab('informatika')" class="bg-smanjo-gold hover:bg-yellow-400 text-smanjo-navy font-bold px-5 py-3 rounded-xl shadow-lg transition flex items-center gap-2 text-xs">
+                                <i class="fa-solid fa-laptop-code text-base"></i> Masuk Kelas Informatika
+                            </button>
+                            <button onclick="switchTab('tugas')" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white font-bold px-5 py-3 rounded-xl transition flex items-center gap-2 text-xs">
+                                <i class="fa-solid fa-list-check text-base"></i> Cek Tugas
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STATISTIK CARDS -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 p-4 rounded-2xl">
+                            <div class="flex items-center justify-between text-xs text-slate-300">
+                                <span>Modul Informatika</span>
+                                <i class="fa-solid fa-book-bookmark text-smanjo-gold"></i>
+                            </div>
+                            <div class="text-2xl font-bold font-display mt-2">6 Modul</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 p-4 rounded-2xl">
+                            <div class="flex items-center justify-between text-xs text-slate-300">
+                                <span>Tugas Aktif</span>
+                                <i class="fa-solid fa-list-check text-emerald-400"></i>
+                            </div>
+                            <div id="dash-tugas-aktif" class="text-2xl font-bold font-display mt-2">0</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 p-4 rounded-2xl">
+                            <div class="flex items-center justify-between text-xs text-slate-300">
+                                <span>Total Pengumpulan</span>
+                                <i class="fa-solid fa-square-check text-amber-400"></i>
+                            </div>
+                            <div id="dash-total-rekap" class="text-2xl font-bold font-display mt-2">0</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 p-4 rounded-2xl">
+                            <div class="flex items-center justify-between text-xs text-slate-300">
+                                <span>Database Engine</span>
+                                <i class="fa-solid fa-database text-blue-400"></i>
+                            </div>
+                            <div id="dash-db-label" class="text-lg font-bold font-display mt-2">Cloud Firestore</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FITUR UTAMA GRID -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                    <h2 class="text-xl font-display font-bold text-slate-900 dark:text-white">Pintas Layanan Utama</h2>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">Gunakan akun <b>Guru</b> pada Login Portal untuk mengelola tugas & nilai</span>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div onclick="switchTab('informatika')" class="bg-white dark:bg-smanjo-darkCard p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-pointer transition">
+                        <div class="w-12 h-12 bg-blue-100 text-smanjo-blue rounded-2xl flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h3 class="font-bold text-base mb-1">Mata Pelajaran Informatika</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Akses Modul Kurikulum Merdeka Fase E & F, latihan kuis CBT berwaktu, dan IDE praktikum mini HTML/CSS/JS.</p>
+                    </div>
+
+                    <div onclick="switchTab('tugas')" class="bg-white dark:bg-smanjo-darkCard p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-pointer transition">
+                        <div class="w-12 h-12 bg-amber-100 text-amber-700 rounded-2xl flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-upload"></i>
+                        </div>
+                        <h3 class="font-bold text-base mb-1">Upload & Pengumpulan Tugas</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Filter tugas berdasarkan kelas, unggah tautan proyek Google Drive/GitHub yang langsung tersinkron ke Firestore.</p>
+                    </div>
+
+                    <div onclick="switchTab('rekap')" class="bg-white dark:bg-smanjo-darkCard p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-pointer transition">
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-table"></i>
+                        </div>
+                        <h3 class="font-bold text-base mb-1">Rekap Nilai Real-Time</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Pantau rekapitulasi nilai tugas & CBT secara real-time lintas perangkat, input penilaian guru, dan ekspor CSV.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. INFORMATIKA TAB (MODUL, CBT, PRAKTIKUM) -->
+        <section id="tab-informatika" class="tab-content hidden py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-xs font-bold text-smanjo-blue dark:text-smanjo-gold uppercase">KURIKULUM MERDEKA</span>
+                        <h2 class="text-2xl font-display font-bold">Mata Pelajaran Informatika SMANJO</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Materi Fase E (Kelas X), Fase F (Kelas XI/XII), Kuis CBT & IDE Praktikum Web</p>
+                    </div>
+
+                    <!-- TAB SUB-INFORMATIKA -->
+                    <div class="bg-slate-200 dark:bg-slate-800 p-1 rounded-2xl flex gap-1 text-xs font-bold w-fit">
+                        <button onclick="switchInfoSub('materi')" id="sub-materi" class="info-sub-btn px-4 py-2 rounded-xl bg-smanjo-blue text-white shadow-sm transition">Modul Materi</button>
+                        <button onclick="switchInfoSub('cbt')" id="sub-cbt" class="info-sub-btn px-4 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-smanjo-blue transition">Kuis CBT</button>
+                        <button onclick="switchInfoSub('praktikum')" id="sub-praktikum" class="info-sub-btn px-4 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-smanjo-blue transition">IDE Praktikum</button>
+                    </div>
+                </div>
+
+                <!-- SUB 1: MODUL MATERI -->
+                <div id="info-content-materi" class="info-sub-content block">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- FASE E -->
+                        <div class="bg-white dark:bg-smanjo-darkCard p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 bg-blue-100 text-smanjo-blue font-bold rounded-full text-xs">Fase E (Kelas X)</span>
+                                <i class="fa-solid fa-code text-smanjo-gold"></i>
+                            </div>
+                            <h3 class="font-bold text-lg mb-2">Algoritma, Pemrograman & Web Dasar</h3>
+                            <ul class="space-y-3 text-xs text-slate-600 dark:text-slate-300">
+                                <li class="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-xl flex justify-between items-center">
+                                    <span><i class="fa-solid fa-file-lines me-2 text-smanjo-blue"></i>Bab 1: Berpikir Komputasional</span>
+                                    <button onclick="showInfoDetail('Bab 1: Berpikir Komputasional', 'Fase E • Kelas X', 'Berpikir komputasional (Computational Thinking) adalah metode pemecahan masalah dengan menerapkan ilmu komputer. Mencakup 4 pilar utama: (1) Dekomposisi: memecah masalah kompleks menjadi bagian kecil, (2) Pengenalan Pola: mencari kesamaan pola masalah, (3) Abstraksi: menyaring informasi penting dan mengabaikan detail tidak relevan, serta (4) Perancangan Algoritma: menyusun langkah-langkah sistematis.')" class="text-smanjo-blue dark:text-smanjo-gold font-bold hover:underline">Baca</button>
+                                </li>
+                                <li class="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-xl flex justify-between items-center">
+                                    <span><i class="fa-solid fa-file-lines me-2 text-smanjo-blue"></i>Bab 2: Struktur HTML & CSS Fundamentals</span>
+                                    <button onclick="showInfoDetail('Bab 2: Struktur HTML & CSS Fundamentals', 'Fase E • Kelas X', 'HTML5 berfungsi menyusun kerangka semantik halaman web menggunakan tag seperti &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;section&gt;, dan &lt;footer&gt;. CSS3 mengatur tata letak dan estetika visual menggunakan teknik modern seperti Flexbox, CSS Grid, serta Media Queries agar tampilan responsif di berbagai ukuran layar.')" class="text-smanjo-blue dark:text-smanjo-gold font-bold hover:underline">Baca</button>
+                                </li>
+                                <li class="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-xl flex justify-between items-center">
+                                    <span><i class="fa-solid fa-file-lines me-2 text-smanjo-blue"></i>Bab 3: Pemrograman Dasar JavaScript</span>
+                                    <button onclick="showInfoDetail('Bab 3: Pemrograman Dasar JavaScript', 'Fase E • Kelas X', 'JavaScript memberikan interaktivitas pada halaman web. Materi meliputi deklarasi variabel (let, const), tipe data primitif dan objek, percabangan logika (if-else, switch), perulangan (for, while), fungsi, serta manipulasi Document Object Model (DOM) dan Event Listener.')" class="text-smanjo-blue dark:text-smanjo-gold font-bold hover:underline">Baca</button>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- FASE F -->
+                        <div class="bg-white dark:bg-smanjo-darkCard p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 bg-amber-100 text-amber-800 font-bold rounded-full text-xs">Fase F (Kelas XI / XII)</span>
+                                <i class="fa-solid fa-network-wired text-smanjo-blue"></i>
+                            </div>
+                            <h3 class="font-bold text-lg mb-2">Pengembangan Web Lanjutan & Database</h3>
+                            <ul class="space-y-3 text-xs text-slate-600 dark:text-slate-300">
+                                <li class="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-xl flex justify-between items-center">
+                                    <span><i class="fa-solid fa-file-lines me-2 text-amber-600"></i>Bab 1: Web Framework & Tailwind CSS</span>
+                                    <button onclick="showInfoDetail('Bab 1: Web Framework & Tailwind CSS', 'Fase F • Kelas XI / XII', 'Tailwind CSS merupakan framework CSS berbasis utility-first yang memungkinkan pengembang membangun antarmuka modern langsung di dalam markup HTML menggunakan kelas siap pakai seperti flex, grid, rounded-xl, dan dukungan dark mode otomatis.')" class="text-smanjo-blue dark:text-smanjo-gold font-bold hover:underline">Baca</button>
+                                </li>
+                                <li class="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-xl flex justify-between items-center">
+                                    <span><i class="fa-solid fa-file-lines me-2 text-amber-600"></i>Bab 2: REST API & Asynchronous JS</span>
+                                    <button onclick="showInfoDetail('Bab 2: REST API & Asynchronous JS', 'Fase F • Kelas XI / XII', 'Komunikasi antara client dan server menggunakan protokol HTTP (GET, POST, PUT, DELETE) dengan format pertukaran data JSON. Diimplementasikan di JavaScript menggunakan Fetch API dan sintaks modern Async/Await untuk menangani proses asinkron.')" class="text-smanjo-blue dark:text-smanjo-gold font-bold hover:underline">Baca</button>
+                                </li>
+                                <li class="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-xl flex justify-between items-center">
+                                    <span><i class="fa-solid fa-file-lines me-2 text-amber-600"></i>Bab 3: Firebase Cloud Firestore & NoSQL</span>
+                                    <button onclick="showInfoDetail('Bab 3: Firebase Cloud Firestore & NoSQL', 'Fase F • Kelas XI / XII', 'Cloud Firestore adalah database NoSQL berbasis dokumen dari Google Firebase. Data disimpan dalam koleksi (Collections) dan dokumen (Documents), serta mendukung sinkronisasi real-time ke seluruh klien melalui listener onSnapshot().')" class="text-smanjo-blue dark:text-smanjo-gold font-bold hover:underline">Baca</button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB 2: BANK SOAL KUIS CBT -->
+                <div id="info-content-cbt" class="info-sub-content hidden">
+                    <div class="bg-white dark:bg-smanjo-darkCard p-6 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-2xl mx-auto shadow-md">
+                        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-4 mb-4">
+                            <div>
+                                <h3 class="font-bold text-base">Simulasi Kuis CBT Informatika</h3>
+                                <p class="text-xs text-slate-500">Soal Pilihan Ganda Interaktif SMANJO (4 Soal)</p>
+                            </div>
+                            <span id="cbt-timer" class="px-3 py-1 bg-amber-100 text-amber-800 font-bold text-xs rounded-lg"><i class="fa-regular fa-clock me-1"></i>05:00</span>
+                        </div>
+
+                        <form id="cbt-quiz-form" onsubmit="submitCbtQuiz(event)" class="space-y-6 text-xs">
+                            <!-- Q1 -->
+                            <div>
+                                <p class="font-bold text-sm mb-2">1. Manakah tag HTML yang digunakan untuk membuat judul utama pada halaman web?</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">
+                                        <input type="radio" name="q1" value="a" required> a) &lt;p&gt;
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">
+                                        <input type="radio" name="q1" value="b"> b) &lt;h1&gt;
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">
+                                        <input type="radio" name="q1" value="c"> c) &lt;head&gt;
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Q2 -->
+                            <div>
+                                <p class="font-bold text-sm mb-2">2. Layanan database NoSQL real-time milik Google Firebase yang menyimpan data dalam bentuk Collection dan Document adalah?</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">
+                                        <input type="radio" name="q2" value="a" required> a) Firebase Hosting
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">
+                                        <input type="radio" name="q2" value="b"> b) Cloud Firestore
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">
+                                        <input type="radio" name="q2" value="c"> c) Firebase Crashlytics
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Q3 -->
+                            <div>
+                                <p class="font-bold text-sm mb-2">3. Pilar berpikir komputasional yang berfokus pada memecah masalah besar menjadi bagian-bagian kecil adalah?</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">
+                                        <input type="radio" name="q3" value="a" required> a) Dekomposisi
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">
+                                        <input type="radio" name="q3" value="b"> b) Abstraksi
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">
+                                        <input type="radio" name="q3" value="c"> c) Pengenalan Pola
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Q4 -->
+                            <div>
+                                <p class="font-bold text-sm mb-2">4. Struktur data yang menerapkan prinsip FIFO (First-In, First-Out) disebut?</p>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">
+                                        <input type="radio" name="q4" value="a" required> a) Stack (Tumpukan)
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">
+                                        <input type="radio" name="q4" value="b"> b) Tree (Pohon)
+                                    </label>
+                                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">
+                                        <input type="radio" name="q4" value="c"> c) Queue (Antrean)
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" id="cbt-submit-btn" class="w-full bg-smanjo-blue text-white py-3 rounded-xl font-bold text-xs hover:bg-blue-700 transition">
+                                Kirim Jawaban Kuis CBT
+                            </button>
+                        </form>
+
+                        <div id="cbt-result-box" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-700 text-center">
+                            <h4 class="font-bold text-base text-emerald-800 dark:text-emerald-300">Hasil Kuis CBT Selesai!</h4>
+                            <p class="text-3xl font-black text-emerald-600 dark:text-emerald-400 my-2" id="cbt-score-display">100 / 100</p>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 mb-4">Nilai telah disimpan ke Database Rekapitulasi Nilai Siswa.</p>
+                            <button onclick="resetCbtQuiz()" class="bg-smanjo-blue text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-blue-700 transition">
+                                <i class="fa-solid fa-rotate-right me-1"></i> Ulangi Kuis CBT
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB 3: IDE PRAKTIKUM CODE EDITOR -->
+                <div id="info-content-praktikum" class="info-sub-content hidden">
+                    <div class="bg-white dark:bg-smanjo-darkCard p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <h3 class="font-bold text-base"><i class="fa-solid fa-code text-smanjo-blue me-2"></i>IDE Praktikum Web Mini SMANJO</h3>
+                            <div class="flex gap-2">
+                                <button onclick="resetCodeEditor()" class="bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 px-3 py-2 rounded-xl font-bold text-xs hover:bg-slate-300 dark:hover:bg-slate-600 transition">
+                                    Reset Template
+                                </button>
+                                <button onclick="runCode()" class="bg-emerald-600 text-white px-4 py-2 rounded-xl font-bold text-xs hover:bg-emerald-700 transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-play"></i> Jalankan Kode
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid lg:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold mb-1 text-slate-500">Editor HTML, CSS & JS</label>
+                                <textarea id="code-input" rows="12" class="w-full p-3 font-mono text-xs rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-900 text-emerald-400 focus:outline-none" placeholder="Tulis HTML di sini...">&lt;div style="text-align:center; padding: 24px; font-family: sans-serif;"&gt;
+  &lt;h2 style="color: #004B93; margin-bottom: 8px;"&gt;Halo SMAN 1 Wongsorejo!&lt;/h2&gt;
+  &lt;p style="color: #475569;"&gt;Praktikum Pemrograman Web Sukses!&lt;/p&gt;
+  &lt;button onclick="alert('Mantap! Kode JavaScript berjalan.')" style="margin-top: 12px; background: #FFC72C; border: none; padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer;"&gt;
+    Klik Uji JS
+  &lt;/button&gt;
+&lt;/div&gt;</textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-1 text-slate-500">Preview Hasil</label>
+                                <iframe id="code-output" class="w-full h-64 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TUGAS & KELAS TAB -->
+        <section id="tab-tugas" class="tab-content hidden py-10 bg-slate-50 dark:bg-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <h2 class="text-2xl font-display font-bold">Portal Tugas & Pengumpulan</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Pilih kelas dan kumpulkan tugas tepat waktu</p>
+                    </div>
+
+                    <div id="btn-guru-add-task" class="hidden">
+                        <button onclick="openModal('modal-buat-tugas')" class="bg-smanjo-gold text-smanjo-navy font-bold px-4 py-2.5 rounded-xl text-xs shadow hover:bg-yellow-400 transition">
+                            <i class="fa-solid fa-plus me-1"></i> Buat Tugas Baru
+                        </button>
+                    </div>
+                </div>
+
+                <!-- DAFTAR KELAS -->
+                <div class="flex gap-2 overflow-x-auto pb-4 mb-6">
+                    <button onclick="filterKelas('semua')" data-kelas="semua" class="kelas-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-smanjo-blue text-white whitespace-nowrap transition">Semua Kelas</button>
+                    <button onclick="filterKelas('X-1')" data-kelas="X-1" class="kelas-filter-btn px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition">Kelas X-1</button>
+                    <button onclick="filterKelas('XI-1')" data-kelas="XI-1" class="kelas-filter-btn px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition">Kelas XI-1</button>
+                    <button onclick="filterKelas('XII-1')" data-kelas="XII-1" class="kelas-filter-btn px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition">Kelas XII-1</button>
+                </div>
+
+                <!-- GRID TUGAS -->
+                <div id="tugas-grid-container" class="grid md:grid-cols-3 gap-6">
+                    <!-- Dynamic rendering via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. REKAP NILAI TAB -->
+        <section id="tab-rekap" class="tab-content hidden py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-display font-bold">Tabel Rekapitulasi Nilai Siswa</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Data tersinkronisasi secara real-time dengan Firebase Cloud Firestore</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="rekap-search" oninput="renderRekapTable()" placeholder="Cari nama siswa..." class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs focus:outline-none">
+                        <select id="rekap-filter-kelas" onchange="renderRekapTable()" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold">
+                            <option value="semua">Semua Kelas</option>
+                            <option value="X-1">Kelas X-1</option>
+                            <option value="XI-1">Kelas XI-1</option>
+                            <option value="XII-1">Kelas XII-1</option>
+                        </select>
+                        <button onclick="exportRekapCsv()" class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-emerald-700 transition flex items-center gap-1.5 w-fit">
+                            <i class="fa-solid fa-file-csv"></i> Ekspor CSV
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TABLE REKAP -->
+                <div class="bg-white dark:bg-smanjo-darkCard rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                                    <th class="p-4 font-bold">Nama Siswa</th>
+                                    <th class="p-4 font-bold">Kelas</th>
+                                    <th class="p-4 font-bold">Judul Tugas / Aktivitas</th>
+                                    <th class="p-4 font-bold">Tautan</th>
+                                    <th class="p-4 font-bold">Waktu Pengumpulan</th>
+                                    <th class="p-4 font-bold">Status</th>
+                                    <th class="p-4 font-bold">Nilai</th>
+                                    <th class="p-4 font-bold text-center">Aksi (Guru)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rekap-table-body" class="divide-y divide-slate-200 dark:divide-slate-800">
+                                <!-- Rendered via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-smanjo-navy text-slate-400 border-t border-slate-800 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs">
+            <p>&copy; 2026 SMAN 1 WONGSOREJO BANYUWANGI • Sistem Portal Integrasi Pembelajaran & CBT (Powered by Firebase)</p>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: LOGIN PORTAL -->
+    <div id="modal-login" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-smanjo-darkCard max-w-sm w-full rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between items-center mb-4 border-b border-slate-200 dark:border-slate-700 pb-3">
+                <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket text-smanjo-blue dark:text-smanjo-gold"></i> Login Portal SMANJO
+                </h3>
+                <button onclick="closeModal('modal-login')" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleLoginSubmit(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold mb-1">Pilih Peran (Role)</label>
+                    <select id="login-role" onchange="toggleKelasField()" class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold">
+                        <option value="siswa">Siswa (NISN)</option>
+                        <option value="guru">Guru (NIP / NUPTK)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">Nama Lengkap</label>
+                    <input type="text" id="login-name" required placeholder="Masukkan nama..." class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                </div>
+                <div id="login-kelas-wrapper">
+                    <label class="block font-bold mb-1">Kelas</label>
+                    <select id="login-kelas" class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold">
+                        <option value="X-1">Kelas X-1</option>
+                        <option value="XI-1">Kelas XI-1</option>
+                        <option value="XII-1">Kelas XII-1</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">Nomor Induk (NISN / NIP)</label>
+                    <input type="password" id="login-id" required placeholder="Masukkan nomor..." class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                </div>
+                <button type="submit" class="w-full bg-smanjo-blue text-white py-3 rounded-xl font-bold hover:bg-blue-700 transition">
+                    Masuk Sekarang
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: UPLOAD/KUMPULKAN TUGAS -->
+    <div id="modal-kumpul" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-smanjo-darkCard max-w-md w-full rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between items-center mb-4 border-b border-slate-200 dark:border-slate-700 pb-3">
+                <h3 class="font-bold text-base flex items-center gap-2">
+                    <i class="fa-solid fa-upload text-smanjo-blue dark:text-smanjo-gold"></i> Pengumpulan Tugas
+                </h3>
+                <button onclick="closeModal('modal-kumpul')" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleKumpulSubmit(event)" class="space-y-4 text-xs">
+                <input type="hidden" id="kumpul-tugas-id">
+                <input type="hidden" id="kumpul-tugas-deadline">
+                <input type="hidden" id="kumpul-tugas-kelas">
+                <div>
+                    <label class="block font-bold mb-1">Judul Tugas</label>
+                    <input type="text" id="kumpul-tugas-judul" readonly class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 font-bold">
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">Tautan File Tugas (Google Drive / GitHub / Docs)</label>
+                    <input type="url" id="kumpul-link" required placeholder="https://drive.google.com/..." class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                </div>
+                <button type="submit" id="btn-submit-kumpul" class="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold hover:bg-emerald-700 transition">
+                    Kirim Tugas ke Database
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: BUAT TUGAS BARU (GURU) -->
+    <div id="modal-buat-tugas" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-smanjo-darkCard max-w-md w-full rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between items-center mb-4 border-b border-slate-200 dark:border-slate-700 pb-3">
+                <h3 class="font-bold text-base flex items-center gap-2">
+                    <i class="fa-solid fa-plus-circle text-smanjo-gold"></i> Tambah Tugas Baru
+                </h3>
+                <button onclick="closeModal('modal-buat-tugas')" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleBuatTugasSubmit(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold mb-1">Judul Tugas</label>
+                    <input type="text" id="new-task-judul" required placeholder="Contoh: Praktikum Algoritma Queue" class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold mb-1">Mata Pelajaran</label>
+                        <input type="text" id="new-task-mapel" required value="Informatika" class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-1">Target Kelas</label>
+                        <select id="new-task-kelas" class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold">
+                            <option value="X-1">Kelas X-1</option>
+                            <option value="XI-1">Kelas XI-1</option>
+                            <option value="XII-1">Kelas XII-1</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">Batas Waktu (Deadline)</label>
+                    <input type="datetime-local" id="new-task-deadline" required class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                </div>
+                <button type="submit" id="btn-submit-tugas" class="w-full bg-smanjo-blue text-white py-3 rounded-xl font-bold hover:bg-blue-700 transition">
+                    Simpan & Publikasikan Tugas
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 4: DETAIL MATERI PEMBELAJARAN -->
+    <div id="modal-materi-detail" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-smanjo-darkCard max-w-lg w-full rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between items-start mb-3 border-b border-slate-200 dark:border-slate-700 pb-3">
+                <div>
+                    <span id="materi-modal-badge" class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-blue-100 text-smanjo-blue">Fase E</span>
+                    <h3 id="materi-modal-title" class="font-bold text-base mt-1 text-slate-900 dark:text-white">Judul Bab</h3>
+                </div>
+                <button onclick="closeModal('modal-materi-detail')" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p id="materi-modal-desc" class="text-xs leading-relaxed text-slate-600 dark:text-slate-300 mb-5"></p>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal('modal-materi-detail'); switchInfoSub('praktikum');" class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-emerald-700 transition">
+                    Coba di IDE Praktikum
+                </button>
+                <button onclick="closeModal('modal-materi-detail')" class="bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 px-4 py-2 rounded-xl text-xs font-bold">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: INFO KONFIGURASI FIREBASE -->
+    <div id="modal-firebase-info" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-smanjo-darkCard max-w-lg w-full rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between items-center mb-3 border-b border-slate-200 dark:border-slate-700 pb-3">
+                <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-fire text-amber-500"></i> Konfigurasi Firebase Firestore
+                </h3>
+                <button onclick="closeModal('modal-firebase-info')" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="text-xs space-y-3 text-slate-600 dark:text-slate-300">
+                <p>Website ini sudah terintegrasi penuh dengan <b>Firebase Cloud Firestore v10</b> untuk menyimpan data <code>tasks</code> (Tugas) dan <code>rekap_nilai</code> (Rekap Nilai & CBT) secara real-time.</p>
+                <ol class="list-decimal pl-4 space-y-1.5">
+                    <li>Buka <b>Firebase Console</b> (console.firebase.google.com) dan buat proyek baru.</li>
+                    <li>Aktifkan <b>Firestore Database</b> (pilih mode <i>Test Mode</i> saat pengujian).</li>
+                    <li>Buka <b>Project Settings &gt; General &gt; Your apps (Web)</b> lalu salin objek <code>firebaseConfig</code>.</li>
+                    <li>Tempel kredensial Anda pada variabel <code>firebaseConfig</code> di bagian bawah file <code>index.html</code>.</li>
+                </ol>
+            </div>
+            <div class="mt-5 text-right">
+                <button onclick="closeModal('modal-firebase-info')" class="bg-smanjo-blue text-white px-4 py-2 rounded-xl text-xs font-bold">Mengerti</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC + FIREBASE FIRESTORE SDK (MODULAR v10) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            doc,
+            onSnapshot,
+            query,
+            orderBy,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // =========================================================================
+        // KONFIGURASI FIREBASE PROJECT ANDA (Ganti dengan Config dari Firebase Console)
+        // =========================================================================
+       const firebaseConfig = {
+  apiKey: "AIzaSyB2wFrSHFlNHEL7J4n8emO_ax9HIYcWjXI",
+  authDomain: "website-sman-1-wongsorejo.firebaseapp.com",
+  projectId: "website-sman-1-wongsorejo",
+  storageBucket: "website-sman-1-wongsorejo.firebasestorage.app",
+  messagingSenderId: "328885145659",
+  appId: "1:328885145659:web:f44f64e54dc4a9b1a68c1e",
+  measurementId: "G-4XV11KV6ST"
+};
+        // Cek apakah konfigurasi sudah diisi atau masih placeholder
+        const isFirebaseConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("GANTI_");
+        let db = null;
+        let useFirebase = false;
+
+        // STATE MANAGEMENT
+        let currentUser = JSON.parse(localStorage.getItem('smanjo_user')) || { name: 'Siswa SMANJO', role: 'siswa', kelas: 'X-1' };
+        let activeKelasFilter = 'semua';
+        let cbtTimerInterval = null;
+        let cbtTimeRemaining = 300;
+
+        let taskList = JSON.parse(localStorage.getItem('smanjo_tasks_list')) || [
+            { id: 't1', judul: 'Projek Landing Page Web SMANJO', kelas: 'X-1', deadline: '2026-12-15T23:59', mapel: 'Informatika' },
+            { id: 't2', judul: 'Latihan Soal Vektor & Kinematika', kelas: 'XI-1', deadline: '2026-12-10T12:00', mapel: 'Fisika' },
+            { id: 't3', judul: 'Integrasi Database Firebase Firestore', kelas: 'XII-1', deadline: '2026-12-20T23:59', mapel: 'Informatika' }
+        ];
+
+        let rekapNilai = JSON.parse(localStorage.getItem('smanjo_rekap_nilai')) || [
+            { id: 'r1', nama: 'Ahmad Supriadi', kelas: 'X-1', aktivitas: 'Projek Landing Page Web SMANJO', link: 'https://github.com/contoh/projek-smanjo', waktu: '01/12/2026, 10.15.00', status: 'Tepat Waktu', nilai: 90 },
+            { id: 'r2', nama: 'Siti Nurhaliza', kelas: 'X-1', aktivitas: 'Kuis CBT Informatika', link: '-', waktu: '01/12/2026, 08.00.00', status: 'Selesai', nilai: 100 }
+        ];
+
+        // INISIALISASI FIREBASE & REALTIME LISTENERS
+        function initFirebase() {
+            const badge = document.getElementById('db-status-badge');
+            const dot = document.getElementById('db-status-dot');
+            const text = document.getElementById('db-status-text');
+            const dashDbLabel = document.getElementById('dash-db-label');
+
+            if (!isFirebaseConfigured) {
+                console.warn("Firebase Config masih placeholder. Berjalan dalam Mode Lokal (LocalStorage).");
+                if (dashDbLabel) dashDbLabel.innerText = "Mode Lokal (Siap Cloud)";
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                useFirebase = true;
+
+                // Update UI Badge ke Terhubung
+                if (badge && dot && text) {
+                    badge.className = "hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 transition";
+                    dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
+                    text.innerText = "Firestore Aktif";
+                }
+                if (dashDbLabel) dashDbLabel.innerText = "Firestore Live";
+
+                // 1. Real-time Listener Koleksi "tasks"
+                const tasksQuery = query(collection(db, "tasks"), orderBy("createdAt", "desc"));
+                onSnapshot(tasksQuery, (snapshot) => {
+                    taskList = snapshot.docs.map(docSnap => ({
+                        id: docSnap.id,
+                        ...docSnap.data()
+                    }));
+                    renderTugas();
+                }, (err) => {
+                    console.error("Gagal membaca koleksi tasks:", err);
+                });
+
+                // 2. Real-time Listener Koleksi "rekap_nilai"
+                const rekapQuery = query(collection(db, "rekap_nilai"), orderBy("createdAt", "desc"));
+                onSnapshot(rekapQuery, (snapshot) => {
+                    rekapNilai = snapshot.docs.map(docSnap => ({
+                        id: docSnap.id,
+                        ...docSnap.data()
+                    }));
+                    renderRekapTable();
+                }, (err) => {
+                    console.error("Gagal membaca koleksi rekap_nilai:", err);
+                });
+
+            } catch (error) {
+                console.error("Inisialisasi Firebase gagal:", error);
+            }
+        }
+
+        // TAB & UI NAVIGATION
+        window.switchTab = function(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-smanjo-blue', 'dark:text-smanjo-gold', 'font-bold');
+                btn.classList.add('text-slate-700', 'dark:text-slate-200');
+            });
+
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-smanjo-blue', 'dark:text-smanjo-gold', 'font-bold');
+                activeBtn.classList.remove('text-slate-700', 'dark:text-slate-200');
+            }
+        };
+
+        window.switchInfoSub = function(subId) {
+            document.querySelectorAll('.info-sub-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`info-content-${subId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.info-sub-btn').forEach(btn => {
+                btn.classList.remove('bg-smanjo-blue', 'text-white', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+
+            const activeSub = document.getElementById(`sub-${subId}`);
+            if (activeSub) {
+                activeSub.classList.add('bg-smanjo-blue', 'text-white', 'shadow-sm');
+                activeSub.classList.remove('text-slate-600', 'dark:text-slate-300');
+            }
+
+            if (subId === 'cbt') {
+                startCbtTimer();
+            } else {
+                clearInterval(cbtTimerInterval);
+            }
+        };
+
+        window.toggleMobileMenu = function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        };
+
+        // LOGIN & USER MANAGEMENT
+        window.toggleKelasField = function() {
+            const role = document.getElementById('login-role').value;
+            const kelasWrap = document.getElementById('login-kelas-wrapper');
+            kelasWrap.style.display = role === 'siswa' ? 'block' : 'none';
+        };
+
+        function updateUserUI() {
+            const userInfoBar = document.getElementById('user-info-bar');
+            const loginBtn = document.getElementById('login-modal-btn');
+            const btnGuruAdd = document.getElementById('btn-guru-add-task');
+            const roleIcon = document.getElementById('user-role-icon');
+
+            if (currentUser && currentUser.name) {
+                userInfoBar.classList.remove('hidden');
+                loginBtn.classList.add('hidden');
+                const kelasInfo = currentUser.role === 'siswa' && currentUser.kelas ? ` • ${currentUser.kelas}` : '';
+                document.getElementById('user-display-name').innerText = `${currentUser.name} (${currentUser.role.toUpperCase()}${kelasInfo})`;
+                
+                if (currentUser.role === 'guru') {
+                    btnGuruAdd.classList.remove('hidden');
+                    roleIcon.className = 'fa-solid fa-chalkboard-user text-smanjo-blue dark:text-smanjo-gold';
+                } else {
+                    btnGuruAdd.classList.add('hidden');
+                    roleIcon.className = 'fa-solid fa-user-graduate text-smanjo-blue dark:text-smanjo-gold';
+                }
+            } else {
+                userInfoBar.classList.add('hidden');
+                loginBtn.classList.remove('hidden');
+                btnGuruAdd.classList.add('hidden');
+            }
+            renderTugas();
+            renderRekapTable();
+        }
+
+        window.handleLoginSubmit = function(e) {
+            e.preventDefault();
+            const role = document.getElementById('login-role').value;
+            currentUser = {
+                name: document.getElementById('login-name').value.trim(),
+                role: role,
+                kelas: role === 'siswa' ? document.getElementById('login-kelas').value : 'GURU'
+            };
+            localStorage.setItem('smanjo_user', JSON.stringify(currentUser));
+            updateUserUI();
+            closeModal('modal-login');
+        };
+
+        window.handleLogout = function() {
+            currentUser = null;
+            localStorage.removeItem('smanjo_user');
+            updateUserUI();
+        };
+
+        // FILTER & CRUD TUGAS (FIRESTORE + FALLBACK)
+        window.filterKelas = function(kelas) {
+            activeKelasFilter = kelas;
+            document.querySelectorAll('.kelas-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-kelas') === kelas) {
+                    btn.className = 'kelas-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-smanjo-blue text-white whitespace-nowrap transition';
+                } else {
+                    btn.className = 'kelas-filter-btn px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition';
+                }
+            });
+            renderTugas();
+        };
+
+        function renderTugas() {
+            const container = document.getElementById('tugas-grid-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const filtered = activeKelasFilter === 'semua'
+                ? taskList
+                : taskList.filter(t => t.kelas === activeKelasFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-10 text-xs text-slate-400">Belum ada tugas untuk kategori kelas ini.</div>`;
+            }
+
+            filtered.forEach(t => {
+                const formattedDeadline = (t.deadline || '').replace('T', ' ');
+                const deleteBtn = (currentUser && currentUser.role === 'guru')
+                    ? `<button onclick="deleteTugas('${t.id}')" class="text-red-500 hover:text-red-700 text-xs" title="Hapus Tugas"><i class="fa-solid fa-trash"></i></button>`
+                    : '';
+
+                const card = document.createElement('div');
+                card.className = 'bg-white dark:bg-smanjo-darkCard p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-100 text-smanjo-blue uppercase">${t.mapel}</span>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold text-slate-400">Kelas ${t.kelas}</span>
+                                ${deleteBtn}
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-base mb-1">${t.judul}</h3>
+                        <p class="text-xs text-slate-500 mb-4"><i class="fa-regular fa-clock me-1"></i>Deadline: ${formattedDeadline}</p>
+                    </div>
+                    <button onclick="openKumpulModal('${t.id}', '${t.judul.replace(/'/g, "\\'")}', '${t.deadline}', '${t.kelas}')" class="w-full bg-smanjo-blue hover:bg-blue-700 text-white py-2.5 rounded-xl text-xs font-bold transition">
+                        <i class="fa-solid fa-paper-plane me-1"></i> Kumpulkan Tugas
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('dash-tugas-aktif').innerText = taskList.length;
+        }
+
+        window.handleBuatTugasSubmit = async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-submit-tugas');
+            btn.disabled = true;
+            btn.innerText = 'Menyimpan...';
+
+            const payload = {
+                judul: document.getElementById('new-task-judul').value.trim(),
+                mapel: document.getElementById('new-task-mapel').value.trim(),
+                kelas: document.getElementById('new-task-kelas').value,
+                deadline: document.getElementById('new-task-deadline').value
+            };
+
+            try {
+                if (useFirebase && db) {
+                    await addDoc(collection(db, "tasks"), {
+                        ...payload,
+                        createdAt: serverTimestamp()
+                    });
+                } else {
+                    taskList.unshift({ id: 't-' + Date.now(), ...payload });
+                    localStorage.setItem('smanjo_tasks_list', JSON.stringify(taskList));
+                    renderTugas();
+                }
+                e.target.reset();
+                closeModal('modal-buat-tugas');
+            } catch (err) {
+                alert("Gagal menyimpan tugas: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Simpan & Publikasikan Tugas';
+            }
+        };
+
+        window.deleteTugas = async function(id) {
+            if (!confirm('Hapus tugas ini dari daftar?')) return;
+            try {
+                if (useFirebase && db) {
+                    await deleteDoc(doc(db, "tasks", id));
+                } else {
+                    taskList = taskList.filter(t => t.id !== id);
+                    localStorage.setItem('smanjo_tasks_list', JSON.stringify(taskList));
+                    renderTugas();
+                }
+            } catch (err) {
+                alert("Gagal menghapus tugas: " + err.message);
+            }
+        };
+
+        window.openKumpulModal = function(id, judul, deadline, kelas) {
+            document.getElementById('kumpul-tugas-id').value = id;
+            document.getElementById('kumpul-tugas-judul').value = judul;
+            document.getElementById('kumpul-tugas-deadline').value = deadline;
+            document.getElementById('kumpul-tugas-kelas').value = kelas;
+            document.getElementById('kumpul-link').value = '';
+            openModal('modal-kumpul');
+        };
+
+        window.handleKumpulSubmit = async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-submit-kumpul');
+            btn.disabled = true;
+            btn.innerText = 'Mengirim...';
+
+            const judul = document.getElementById('kumpul-tugas-judul').value;
+            const deadline = document.getElementById('kumpul-tugas-deadline').value;
+            const tugasKelas = document.getElementById('kumpul-tugas-kelas').value;
+            const link = document.getElementById('kumpul-link').value.trim();
+
+            const isLate = deadline && (new Date() > new Date(deadline));
+
+            const payload = {
+                nama: currentUser ? currentUser.name : 'Siswa SMANJO',
+                kelas: (currentUser && currentUser.kelas && currentUser.kelas !== 'GURU') ? currentUser.kelas : tugasKelas,
+                aktivitas: judul,
+                link: link,
+                waktu: new Date().toLocaleString('id-ID'),
+                status: isLate ? 'Terlambat' : 'Tepat Waktu',
+                nilai: isLate ? 75 : 85
+            };
+
+            try {
+                if (useFirebase && db) {
+                    await addDoc(collection(db, "rekap_nilai"), {
+                        ...payload,
+                        createdAt: serverTimestamp()
+                    });
+                } else {
+                    rekapNilai.unshift({ id: 'r-' + Date.now(), ...payload });
+                    localStorage.setItem('smanjo_rekap_nilai', JSON.stringify(rekapNilai));
+                    renderRekapTable();
+                }
+                closeModal('modal-kumpul');
+                switchTab('rekap');
+            } catch (err) {
+                alert("Gagal mengirim tugas: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Kirim Tugas ke Database';
+            }
+        };
+
+        // CRUD REKAP NILAI (FIRESTORE + FALLBACK)
+        window.renderRekapTable = function() {
+            const tbody = document.getElementById('rekap-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            const searchQuery = (document.getElementById('rekap-search')?.value || '').toLowerCase();
+            const kelasFilter = document.getElementById('rekap-filter-kelas')?.value || 'semua';
+
+            const filtered = rekapNilai.filter(r => {
+                const matchName = (r.nama || '').toLowerCase().includes(searchQuery) || (r.aktivitas || '').toLowerCase().includes(searchQuery);
+                const matchKelas = kelasFilter === 'semua' || r.kelas === kelasFilter;
+                return matchName && matchKelas;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">Data rekap nilai tidak ditemukan.</td></tr>`;
+            }
+
+            filtered.forEach(r => {
+                const statusBadge = r.status === 'Terlambat'
+                    ? 'bg-amber-100 text-amber-800'
+                    : 'bg-emerald-100 text-emerald-800';
+                const linkCell = (r.link && r.link !== '-')
+                    ? `<a href="${r.link}" target="_blank" rel="noopener noreferrer" class="text-smanjo-blue dark:text-smanjo-gold hover:underline font-semibold"><i class="fa-solid fa-up-right-from-square me-1"></i>Buka</a>`
+                    : `<span class="text-slate-400">-</span>`;
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 dark:hover:bg-slate-800/50 transition';
+                tr.innerHTML = `
+                    <td class="p-4 font-bold text-slate-900 dark:text-white">${r.nama}</td>
+                    <td class="p-4">${r.kelas}</td>
+                    <td class="p-4">${r.aktivitas}</td>
+                    <td class="p-4">${linkCell}</td>
+                    <td class="p-4 text-slate-400 text-[11px]">${r.waktu}</td>
+                    <td class="p-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${statusBadge}">${r.status}</span></td>
+                    <td class="p-4 font-extrabold text-smanjo-blue dark:text-smanjo-gold">${r.nilai}</td>
+                    <td class="p-4 text-center space-x-2">
+                        <button onclick="editNilai('${r.id}')" class="p-1 text-slate-400 hover:text-smanjo-blue" title="Edit Nilai"><i class="fa-solid fa-pen-to-square"></i></button>
+                        <button onclick="deleteRekap('${r.id}')" class="p-1 text-slate-400 hover:text-red-500" title="Hapus Data"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('dash-total-rekap').innerText = rekapNilai.length;
+        };
+
+        window.editNilai = async function(id) {
+            if (!currentUser || currentUser.role !== 'guru') {
+                alert('Akses Terbatas: Silakan login menggunakan peran Guru untuk mengubah nilai.');
+                return;
+            }
+            const item = rekapNilai.find(r => r.id === id);
+            if (!item) return;
+
+            const newScore = prompt(`Masukkan nilai baru untuk ${item.nama} (0-100):`, item.nilai);
+            if (newScore !== null && newScore.trim() !== '') {
+                const parsed = Math.max(0, Math.min(100, parseInt(newScore) || 0));
+                try {
+                    if (useFirebase && db) {
+                        await updateDoc(doc(db, "rekap_nilai", id), { nilai: parsed });
+                    } else {
+                        item.nilai = parsed;
+                        localStorage.setItem('smanjo_rekap_nilai', JSON.stringify(rekapNilai));
+                        renderRekapTable();
+                    }
+                } catch (err) {
+                    alert("Gagal memperbarui nilai: " + err.message);
+                }
+            }
+        };
+
+        window.deleteRekap = async function(id) {
+            if (!currentUser || currentUser.role !== 'guru') {
+                alert('Akses Terbatas: Silakan login menggunakan peran Guru untuk menghapus data.');
+                return;
+            }
+            const item = rekapNilai.find(r => r.id === id);
+            if (!item || !confirm(`Hapus catatan nilai milik ${item.nama}?`)) return;
+
+            try {
+                if (useFirebase && db) {
+                    await deleteDoc(doc(db, "rekap_nilai", id));
+                } else {
+                    rekapNilai = rekapNilai.filter(r => r.id !== id);
+                    localStorage.setItem('smanjo_rekap_nilai', JSON.stringify(rekapNilai));
+                    renderRekapTable();
+                }
+            } catch (err) {
+                alert("Gagal menghapus data: " + err.message);
+            }
+        };
+
+        window.exportRekapCsv = function() {
+            let csvContent = "data:text/csv;charset=utf-8,Nama,Kelas,Aktivitas,Tautan,Waktu,Status,Nilai\n";
+            rekapNilai.forEach(r => {
+                csvContent += `"${r.nama}","${r.kelas}","${r.aktivitas}","${r.link || '-'}","${r.waktu}","${r.status}",${r.nilai}\n`;
+            });
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "Rekap_Nilai_SMANJO_2026.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        };
+
+        // CBT KUIS TIMER & SUBMIT
+        function startCbtTimer() {
+            clearInterval(cbtTimerInterval);
+            cbtTimeRemaining = 300;
+            updateTimerDisplay();
+            cbtTimerInterval = setInterval(() => {
+                cbtTimeRemaining--;
+                updateTimerDisplay();
+                if (cbtTimeRemaining <= 0) {
+                    clearInterval(cbtTimerInterval);
+                    submitCbtQuiz(null, true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(cbtTimeRemaining / 60)).padStart(2, '0');
+            const secs = String(cbtTimeRemaining % 60).padStart(2, '0');
+            document.getElementById('cbt-timer').innerHTML = `<i class="fa-regular fa-clock me-1"></i>${mins}:${secs}`;
+        }
+
+        window.submitCbtQuiz = async function(e, isAuto = false) {
+            if (e) e.preventDefault();
+            clearInterval(cbtTimerInterval);
+
+            const answers = {
+                q1: document.querySelector('input[name="q1"]:checked')?.value,
+                q2: document.querySelector('input[name="q2"]:checked')?.value,
+                q3: document.querySelector('input[name="q3"]:checked')?.value,
+                q4: document.querySelector('input[name="q4"]:checked')?.value
+            };
+
+            const key = { q1: 'b', q2: 'b', q3: 'a', q4: 'c' };
+            let correctCount = 0;
+            Object.keys(key).forEach(q => {
+                if (answers[q] === key[q]) correctCount++;
+            });
+
+            const score = Math.round((correctCount / 4) * 100);
+
+            document.getElementById('cbt-score-display').innerText = `${score} / 100`;
+            document.getElementById('cbt-result-box').classList.remove('hidden');
+            document.getElementById('cbt-submit-btn').classList.add('hidden');
+
+            const payload = {
+                nama: currentUser ? currentUser.name : 'Siswa SMANJO',
+                kelas: (currentUser && currentUser.kelas && currentUser.kelas !== 'GURU') ? currentUser.kelas : 'X-1',
+                aktivitas: isAuto ? 'Kuis CBT Informatika (Waktu Habis)' : 'Kuis CBT Informatika',
+                link: '-',
+                waktu: new Date().toLocaleString('id-ID'),
+                status: 'Selesai',
+                nilai: score
+            };
+
+            try {
+                if (useFirebase && db) {
+                    await addDoc(collection(db, "rekap_nilai"), {
+                        ...payload,
+                        createdAt: serverTimestamp()
+                    });
+                } else {
+                    rekapNilai.unshift({ id: 'r-' + Date.now(), ...payload });
+                    localStorage.setItem('smanjo_rekap_nilai', JSON.stringify(rekapNilai));
+                    renderRekapTable();
+                }
+            } catch (err) {
+                console.error("Gagal menyimpan nilai CBT:", err);
+            }
+        };
+
+        window.resetCbtQuiz = function() {
+            document.getElementById('cbt-quiz-form').reset();
+            document.getElementById('cbt-result-box').classList.add('hidden');
+            document.getElementById('cbt-submit-btn').classList.remove('hidden');
+            startCbtTimer();
+        };
+
+        // PRAKTIKUM CODE RUNNER
+        window.runCode = function() {
+            const code = document.getElementById('code-input').value;
+            const iframe = document.getElementById('code-output').contentWindow.document;
+            iframe.open();
+            iframe.write(code);
+            iframe.close();
+        };
+
+        window.resetCodeEditor = function() {
+            document.getElementById('code-input').value = `<div style="text-align:center; padding: 24px; font-family: sans-serif;">
+  <h2 style="color: #004B93; margin-bottom: 8px;">Halo SMAN 1 Wongsorejo!</h2>
+  <p style="color: #475569;">Praktikum Pemrograman Web Sukses!</p>
+  <button onclick="alert('Mantap! Kode JavaScript berjalan.')" style="margin-top: 12px; background: #FFC72C; border: none; padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer;">
+    Klik Uji JS
+  </button>
+</div>`;
+            runCode();
+        };
+
+        // MODAL & THEME UTILITIES
+        window.openModal = function(id) { document.getElementById(id).classList.remove('hidden'); };
+        window.closeModal = function(id) { document.getElementById(id).classList.add('hidden'); };
+        
+        window.showInfoDetail = function(title, badge, desc) {
+            document.getElementById('materi-modal-title').innerText = title;
+            document.getElementById('materi-modal-badge').innerText = badge;
+            document.getElementById('materi-modal-desc').innerHTML = desc;
+            openModal('modal-materi-detail');
+        };
+
+        function initTheme() {
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const darkIcon = document.getElementById('theme-toggle-dark-icon');
+            const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+            if (localStorage.getItem('color-theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                lightIcon.classList.remove('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                darkIcon.classList.remove('hidden');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                darkIcon.classList.toggle('hidden');
+                lightIcon.classList.toggle('hidden');
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                }
+            });
+        }
+
+        // BOOTSTRAP APP
+        initTheme();
+        initFirebase();
+        updateUserUI();
+        renderTugas();
+        renderRekapTable();
+        runCode();
+    </script>
+</body>
+</html>
